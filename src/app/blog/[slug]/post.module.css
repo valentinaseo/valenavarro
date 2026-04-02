@@ -1,0 +1,206 @@
+.page {
+  padding-top: 72px;
+}
+
+/* === HEADER === */
+.header {
+  background-color: var(--color-surface);
+  padding: var(--space-16) 0 var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.backLink {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-6);
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--color-accent);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.category {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background-color: rgba(196, 132, 90, 0.1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  color: var(--color-primary);
+  margin-bottom: var(--space-5);
+  letter-spacing: var(--tracking-tight);
+}
+
+.date {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-wide);
+  font-style: italic;
+}
+
+/* === FEATURED IMAGE === */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  max-height: 560px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* === CONTENT === */
+.contentWrapper {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-20);
+}
+
+.content {
+  margin: 0 auto;
+}
+
+/* === IN-ARTICLE CTA === */
+.cta {
+  margin-top: var(--space-16);
+  padding: var(--space-10) var(--space-12);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.ctaLabel {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ctaTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  color: var(--color-primary);
+  line-height: var(--leading-tight);
+}
+
+.ctaText {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 56ch;
+}
+
+/* === RELATED POSTS === */
+.related {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-16) 0;
+}
+
+.relatedTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-decoration: none;
+  group: '';
+}
+
+.relatedImageWrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-dark);
+}
+
+.relatedImage {
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.relatedCard:hover .relatedImage {
+  transform: scale(1.04);
+}
+
+.relatedContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.relatedPostTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--color-primary);
+  line-height: var(--leading-snug);
+  transition: color var(--transition-fast);
+}
+
+.relatedCard:hover .relatedPostTitle {
+  color: var(--color-accent);
+}
+
+.relatedDate {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .cta {
+    padding: var(--space-8);
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .imageWrapper {
+    aspect-ratio: 4 / 3;
+  }
+}
