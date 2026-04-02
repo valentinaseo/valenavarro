@@ -18,6 +18,8 @@ async function wpFetch<T>(endpoint: string, params?: Record<string, string>): Pr
 
   const res = await fetch(url.toString(), {
     next: { revalidate: 3600 },
+  }).catch((err: Error) => {
+    throw new Error(`WordPress fetch error (¿SSL o conexión?): ${err.message} — ${url.toString()}`);
   });
 
   if (!res.ok) {

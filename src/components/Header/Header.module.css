@@ -131,7 +131,7 @@
   position: fixed;
   inset: 0;
   background-color: rgba(42, 36, 32, 0.4);
-  z-index: 90;
+  z-index: 85;
 }
 
 /* === RESPONSIVE === */
@@ -152,7 +152,7 @@
     gap: var(--space-6);
     background-color: var(--color-bg);
     padding: var(--space-8) var(--space-8);
-    z-index: 105;
+    z-index: 95;
     transition: right var(--transition-base);
     border-left: 1px solid var(--color-border);
   }
