@@ -29,7 +29,6 @@
   align-items: center;
   gap: var(--space-2);
   text-decoration: none;
-  z-index: 110;
 }
 
 .logoText {
@@ -40,7 +39,7 @@
   letter-spacing: var(--tracking-tight);
 }
 
-/* === NAV === */
+/* === DESKTOP NAV === */
 .nav {
   display: flex;
   align-items: center;
@@ -84,11 +83,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  z-index: 110;
-}
-
-.navLangMobile {
-  display: none;
 }
 
 /* === HAMBURGER === */
@@ -109,70 +103,134 @@
   width: 100%;
   height: 1.5px;
   background-color: var(--color-primary);
-  transition: all var(--transition-base);
-  transform-origin: center;
 }
 
-.menuToggle.menuOpen span:nth-child(1) {
-  transform: translateY(8.25px) rotate(45deg);
-}
+/* =============================================================
+   MOBILE OVERLAY — portal, mounted directly in document.body.
+   No parent stacking context constraints.
+   ============================================================= */
+.mobileMenu {
+  /* Hidden on desktop */
+  display: none;
 
-.menuToggle.menuOpen span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.menuToggle.menuOpen span:nth-child(3) {
-  transform: translateY(-8.25px) rotate(-45deg);
-}
-
-/* === OVERLAY === */
-.overlay {
+  /* Fullscreen overlay */
   position: fixed;
-  inset: 0;
-  background-color: rgba(42, 36, 32, 0.4);
-  z-index: 85;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh; /* dynamic viewport height for mobile browsers */
+  z-index: 9999;
+
+  background-color: var(--color-bg, #fdfcfa);
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Slide in from right */
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Padding */
+  padding: var(--space-6) var(--space-8) var(--space-10);
+  box-sizing: border-box;
+}
+
+/* Fallback for browsers that don't support dvh */
+@supports not (height: 100dvh) {
+  .mobileMenu {
+    height: 100vh;
+  }
+}
+
+.mobileMenuOpen {
+  transform: translateX(0);
+}
+
+/* Top bar: logo left, X right */
+.mobileMenuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  flex-shrink: 0;
+  margin-bottom: var(--space-8);
+}
+
+.mobileLogo {
+  text-decoration: none;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-primary);
+  transition: opacity var(--transition-fast);
+}
+
+.closeBtn:hover {
+  opacity: 0.5;
+}
+
+/* Nav links */
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 300;
+  color: var(--color-primary);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition-fast), padding-left var(--transition-base);
+}
+
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
+  color: var(--color-accent);
+  padding-left: var(--space-3);
+}
+
+/* Language switcher at the bottom */
+.mobileLang {
+  margin-top: auto;
+  padding-top: var(--space-8);
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 768px) {
+  /* Hide desktop nav */
+  .nav {
+    display: none;
+  }
+
+  /* Hide desktop lang switcher */
+  .actions > :first-child {
+    display: none;
+  }
+
+  /* Show hamburger button */
   .menuToggle {
     display: flex;
   }
 
-  .nav {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    bottom: 0;
-    width: min(320px, 80vw);
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: var(--space-6);
-    background-color: var(--color-bg);
-    padding: var(--space-8) var(--space-8);
-    z-index: 95;
-    transition: right var(--transition-base);
-    border-left: 1px solid var(--color-border);
-  }
-
-  .nav.navOpen {
-    right: 0;
-  }
-
-  .navLink {
-    font-size: var(--text-lg);
-    font-weight: 400;
-  }
-
-  .navLangMobile {
-    display: block;
-    margin-top: var(--space-4);
-  }
-
-  /* Hide desktop lang switcher on mobile */
-  .actions > :first-child {
-    display: none;
+  /* Activate mobile overlay (portal element lives in body, not header) */
+  .mobileMenu {
+    display: flex;
   }
 }
